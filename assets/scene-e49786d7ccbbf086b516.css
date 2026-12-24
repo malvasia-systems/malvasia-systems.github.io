@@ -1,0 +1,193 @@
+:root {
+  color-scheme: dark;
+  background: #02020b;
+}
+body { margin: 0; overflow: hidden; }
+main {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  user-select: none;
+  background:
+    radial-gradient(ellipse 42vmin 48vmin at 50% 50%, #4f18855e, transparent 93%),
+    radial-gradient(ellipse 78% 88% at center, #080a340a 32%, #01000c7d 98%),
+    url('sky-fbcec3102c2c80302a33.webp') center / cover no-repeat, #02020b;
+}
+#still {
+  width: min(52vw, 48vh);
+  filter: drop-shadow(0 0 34px #5c29d7);
+}
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pinch-zoom;
+  mix-blend-mode: screen;
+  -webkit-tap-highlight-color: transparent;
+}
+canvas:active { cursor: grabbing }
+canvas:focus-visible { outline: 1px solid #aaa0ff94; outline-offset: -5px; }
+#motion {
+  background: none;
+  border: none;
+  position: absolute;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  right: max(14px, env(safe-area-inset-right));
+  color: #e6deff;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  padding: 14px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity .55s;
+}
+main.awake #motion, #motion[aria-pressed=true] {opacity: .55;}
+main #motion:is(:hover, :focus-visible) {opacity: 1; background: #adaeff1a;}
+#motion[aria-pressed=false] #play, #motion[aria-pressed=true] #pause {display: none;}
+@media (prefers-reduced-motion: reduce) { button {transition: none;} }
+/* If the particle engine cannot load, keep the emblem gently moving. */
+@media (prefers-reduced-motion: no-preference) {
+  #still { animation: hover 5s 1s ease-in-out infinite alternate; }
+  @keyframes hover {
+    from { transform: translateY(0); }
+    to { transform: translateY(-1.6vh) rotate(2deg); }
+  }
+}
+
+/* Only the two corner icons remain when the constellation has the stage. */
+#sound {
+  --hit: 42px;
+  position: absolute;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  left: max(14px, env(safe-area-inset-left));
+  color: #e5dcff;
+  font: 1rem system-ui, sans-serif;
+  isolation: isolate;
+}
+#sound [hidden] {display: none}
+#sound button {
+  display: grid;
+  place-items: center;
+  appearance: none;
+  border: none;
+  border-radius: 50%;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  width: var(--hit);
+  height: var(--hit);
+  padding: 0;
+  opacity: .58;
+  transition: background .2s, color .2s, opacity .25s;
+}
+#sound svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#sound .rail, #mix, #times { display: flex; align-items: center; }
+#sound .rail { width: fit-content; position: relative; }
+#sound #listen {opacity:.82}
+#sound #listen svg {width: 21px; height: 21px;}
+#sound :is(.wave, .slash) {display:none}
+#sound #listen[aria-pressed=true] .wave, #sound #music[aria-pressed=false] .slash {display:block}
+#sound #listen[aria-pressed=true], #sound #apply {color:#81ffcd; opacity:1}
+#sound[data-state=loading] #listen {animation:loading 1.2s ease-in-out infinite alternate}
+@keyframes loading {to {opacity:.42}}
+#sound[data-state=error] #listen {color:#ffb390}
+#sound #clock svg {width:17px; height:17px}
+#sound #clock[aria-expanded=true], #sound .current {color:#d8b8ff; opacity:1}
+#sound button[aria-pressed=true][data-choice], #sound #clock[aria-expanded=true] {background:#af80ff26}
+#sound[data-auto=true] .current::after {
+  content: ''; position:absolute; width:3px; height:3px; background:#b79aff; border-radius:50%;
+  transform:translateY(15px);
+}
+#sound button:is(:hover,:focus-visible) {background:#b89aff2a; opacity:1}
+#sound :focus-visible {outline:1px solid #cbb4ff; outline-offset:1px}
+#mix {
+  position: absolute;
+  left: 100%;
+  opacity: 0;
+  transform: translateX(-6px);
+  pointer-events: none;
+  padding-right: 10px;
+  transition: opacity .32s, transform .32s;
+}
+#mix::before, #times::before {
+  content:'';
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  border-radius:999px;
+  background:linear-gradient(90deg, #0d0a1f99, #160e2dcc 75%, #120f25aa);
+  box-shadow:inset 0 0 0 1px #cfbbff17;
+  backdrop-filter:blur(14px);
+}
+#mix::before {left:calc(-2 * var(--hit)); opacity:.8; pointer-events:none}
+#sound:is(.expanded, :has(:focus-visible), :has(#clock[aria-expanded=true])) #mix {
+  opacity:1;
+  transform: none;
+  pointer-events:auto;
+}
+@media (hover: hover) {
+  #sound:hover #mix {opacity:1; transform:none; pointer-events:auto}
+}
+#sound .rail > button { position:relative; z-index:1; }
+#volume {
+  margin:0 6px;
+  width:clamp(60px,10vw,106px);
+  height:var(--hit);
+  accent-color:#ccaeff;
+  cursor:pointer;
+  background:transparent;
+}
+#volume::-webkit-slider-runnable-track { height:3px; background:#bca2e86b; border-radius:3px }
+#volume::-webkit-slider-thumb { margin-top:-6px }
+#volume::-moz-range-track { height:3px; background:#bca2e86b; border-radius:3px }
+#volume::-moz-range-thumb { background:#e4caff; width:12px; height:12px; border:none }
+#times {
+  position:absolute;
+  bottom:calc(100% + 9px);
+  left:0;
+  padding:3px 4px 3px 12px;
+  width:max-content;
+  gap:3px;
+  margin:0;
+  border:0;
+}
+#times label {display:flex; align-items:center; gap:2px; color:#c8aff6}
+#times label svg {width:16px; height:16px}
+#times input {
+  width:5.2ch; height:36px; border-radius:10px; text-align:center;
+  padding:0 3px; margin-right:4px;
+  font:inherit; font-variant-numeric:tabular-nums;
+  border:0; color:#f1eeff; background:transparent;
+}
+#times input:focus {background:#d2c2ff19}
+#times input[aria-invalid=true] {color:#ffb090; box-shadow:inset 0 -2px #ffb090;}
+#times button {width:38px; height:38px}
+.sr {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+@media (max-width: 455px) {
+  #sound { --hit:40px }
+  #mix {left:0;bottom:calc(100% + 8px);padding-left:4px}
+  #mix::before {left:0}
+  #times { bottom:calc(200% + 16px); padding:6px; gap:0 }
+  #times label { flex-direction:column; gap:1px }
+  #times label svg { width:15px; height:15px }
+  #times input {padding:0 2px; margin:0 1px; height:30px}
+  #times::before { border-radius:26px }
+  #times button {width:34px}
+}
+@media (prefers-reduced-motion: reduce) {
+  #sound #listen, #sound #mix, #sound button {transition:none;animation:none}
+}

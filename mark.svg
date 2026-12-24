@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -5 148 148">
+  <title>Malvasia System</title>
+  <defs>
+    <linearGradient id="light" x1="0" x2="0.7" y1="0" y2="1">
+      <stop stop-color="#98eaff"/><stop offset=".48" stop-color="#aa89ff"/><stop offset="1" stop-color="#c464ff"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#light)">
+    <path fill-rule="evenodd" d="M66 51Q65 44 55 44Q15 48 13 3Q66 3 62 37L67 45ZM27 15Q48 23 56 37Q37 24 27 15Z"/>
+    <path fill="none" stroke="#b09bff" stroke-width="8" stroke-linecap="round" d="M64 53C64 26 79 9 95 9C120 9 119 42 100 42C83 42 83 21 94 21Q101 21 101 28"/>
+    <circle cx="32" cy="63" r="14.8"/><circle cx="64" cy="63" r="14.8"/><circle cx="96" cy="63" r="14.8"/>
+    <circle cx="48" cy="91" r="14.8"/><circle cx="80" cy="91" r="14.8"/><circle cx="64" cy="119" r="14.8"/>
+  </g>
+</svg>

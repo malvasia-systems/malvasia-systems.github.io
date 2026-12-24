@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#030311">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; img-src 'self'; connect-src 'self'; style-src 'self'; script-src 'sha384-CNqm3kWzyjUeQ/Qp8ReB4cF0+txU+lXqdbihscvssQuRbx1Ld21q7z4WuKu8MJ73' 'sha384-qJgjj+vJV6rgDqBCGi1UexMRUqMD8UD6bcp5XZUsm06O6pyz0AuC//iLKJaNSVDF' 'wasm-unsafe-eval'">
+  <title>Malvasia System</title>
+  <link rel="icon" type="image/svg+xml" href="./mark.svg">
+  <link rel="stylesheet" href="./assets/scene-e49786d7ccbbf086b516.css" integrity="sha384-NbHltmsQ7JKfte4WyZgT6LTSLcYV5HNHdpT23MRKw+2R9uS7aBNfQJ0/x2nyOq0G" crossorigin="anonymous">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Malvasia System","alternateName":"malvasia-system","logo":"./mark.svg"}</script>
+  <meta name="sound-wake-air" content="./assets/wake-air-030da1c225ed681893bb.flac" data-integrity="sha384-MlgPLROp2kkwyfN6ldfElY6NV+hz1SQi5cd2+6LvqehkYk2YX1dUzlQckUasu1qt">
+  <meta name="sound-wake-music" content="./assets/wake-music-43e15459abe824458388.flac" data-integrity="sha384-I1s5l/6kDs3kMFj8GsDheFIilxrycDRpJrGI+s3MShF2mrmgOCbj1ZoLCUwk+NBY">
+  <meta name="sound-study-air" content="./assets/study-air-13baa3380e62c21e6ab0.flac" data-integrity="sha384-Ks+HYTjDGI/sGvYueJ0rmctHTxHIraFG2ytmhVub08xietCvpD4kqX6eNevbFiyS">
+  <meta name="sound-study-music" content="./assets/study-music-fdb50e716258978ee691.flac" data-integrity="sha384-BqcC/WNwdzqtSW2vnO8mX0nDwfA189tz/4t1rVrf3X8N6X05+wtzKt3M42Mno+mR">
+  <meta name="sound-sleep-air" content="./assets/sleep-air-c273ab52eeca00b73613.flac" data-integrity="sha384-CEqsE/h6CI4PRllUu8uzMMYqXEHJGJSFqsylk6IHhux/ZnfDoOB6YRTrgln5thsO">
+  <meta name="sound-sleep-music" content="./assets/sleep-music-cc230fc14fa9b6bc842d.flac" data-integrity="sha384-IxS3Le3jbjSouNA3SE5Vbe0eKOU2+6powqKbKXttCfWU4u4jsz1HF/PuqdwevtwN">
+  <meta name="vine-module" content="./assets/vine-50b8a4e8964d464a8c1c.wasm" data-integrity="sha384-s/ku4x9FyUztbsvZpd0RLdFYKdig4vIKLUh4+ehkKu0FmO1XLqICBbDlQDzxdBAf">
+  <script type="module" src="./assets/scene-2e3634978726a9ebbdd5.js" integrity="sha384-CNqm3kWzyjUeQ/Qp8ReB4cF0+txU+lXqdbihscvssQuRbx1Ld21q7z4WuKu8MJ73" crossorigin="anonymous"></script>
+</head>
+<body>
+  <main>
+    <img id="still" src="./mark.svg" alt="Malvasia System" draggable="false">
+    <canvas hidden tabindex="0" role="button" aria-label="Malvasia System. Activate to scatter the stars. Drag or use arrow keys to turn the constellation. Press P to pause or resume."></canvas>
+    <button id="motion" hidden type="button" aria-label="Pause motion" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path id="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/>
+        <path id="play" d="M6 3l14 9-14 9z"/>
+      </svg>
+    </button>
+    <div id="sound" hidden role="group" aria-label="Sound and schedule">
+      <div class="rail">
+        <button id="listen" type="button" aria-label="Sound" aria-pressed="false" aria-keyshortcuts="M">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 16v-4a9 9 0 0 1 18 0v4M3 15a2 2 0 0 1 2-2h2v8H6a3 3 0 0 1-3-3zM21 15a2 2 0 0 0-2-2h-2v8h1a3 3 0 0 0 3-3z"/>
+            <path class="wave" d="M10 15v2m2-4v6m2-4v2"/>
+          </svg>
+        </button>
+        <button id="clock" type="button" aria-label="Edit automatic schedule in local time" aria-expanded="false" aria-controls="times">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.5 2"/></svg>
+        </button>
+        <div id="mix" role="group" aria-label="Mix">
+          <button type="button" data-choice="wake" aria-label="Wake up" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17h20M6 20h12M6 17a6 6 0 0 1 12 0M12 4v3m-8 1 2 2m14-2-2 2M2 13h1m18 0h1"/></svg>
+          </button>
+          <button type="button" data-choice="study" aria-label="Study or work" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-3-2-6-2-10-2v13c4 0 7 0 10 2 3-2 6-2 10-2V5c-4 0-7 0-10 2v13"/></svg>
+          </button>
+          <button type="button" data-choice="sleep" aria-label="Sleep" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg>
+          </button>
+          <button type="button" id="music" aria-label="Instrumental layer" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 17V6l11-2v11M9 10l11-2"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/>
+              <path class="slash" d="M3 3l18 18"/>
+            </svg>
+          </button>
+          <input type="range" id="volume" aria-label="Volume" value="35" min="0" max="100">
+        </div>
+      </div>
+      <form hidden novalidate id="times" aria-label="Local start times in 24-hour format">
+        <label><input name="wake" aria-label="Wake-up start, hours and minutes" inputmode="numeric" maxlength="5" autocomplete="off"></label>
+        <label><input name="study" aria-label="Study start, hours and minutes" inputmode="numeric" maxlength="5" autocomplete="off"></label>
+        <label><input name="sleep" aria-label="Sleep start, hours and minutes" inputmode="numeric" maxlength="5" autocomplete="off"></label>
+        <button type="button" id="reset" aria-label="Restore default times">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 1.4 6"/></svg>
+        </button>
+        <button type="submit" id="apply" aria-label="Save times and use automatic mode">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
+        </button>
+      </form>
+      <span class="sr" role="status"></span>
+    </div>
+  </main>
+</body>
+</html>
