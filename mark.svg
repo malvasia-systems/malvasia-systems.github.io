@@ -1,14 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -5 148 148">
-  <title>Malvasia System</title>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-9 -5 146 146" width="146" height="146">
+  <title>Malvasia Systems</title>
   <defs>
-    <linearGradient id="light" x1="0" x2="0.7" y1="0" y2="1">
-      <stop stop-color="#98eaff"/><stop offset=".48" stop-color="#aa89ff"/><stop offset="1" stop-color="#c464ff"/>
+    <linearGradient id="leaf" x2=".8" y2="1">
+      <stop stop-color="#4f72ff"/><stop offset=".46" stop-color="#68eaff"/><stop offset=".75" stop-color="#a88fff"/><stop offset="1" stop-color="#7bffed"/>
     </linearGradient>
+    <linearGradient id="curl" x2="1" y2=".3">
+      <stop stop-color="#55ffda"/><stop offset=".28" stop-color="#b39eff"/><stop offset=".7" stop-color="#f8a7ff"/><stop offset="1" stop-color="#cb4eff"/>
+    </linearGradient>
+    <radialGradient id="blue" cx=".41" cy=".4" r=".61">
+      <stop stop-color="#658eff"/><stop offset=".67" stop-color="#4926c1"/><stop offset=".87" stop-color="#675aff"/><stop offset="1" stop-color="#6ceaff"/>
+    </radialGradient>
+    <radialGradient id="violet" cx=".41" cy=".4" r=".61">
+      <stop stop-color="#b570ff"/><stop offset=".67" stop-color="#5822b0"/><stop offset=".87" stop-color="#8742ed"/><stop offset="1" stop-color="#c59aff"/>
+    </radialGradient>
+    <radialGradient id="pink" cx=".41" cy=".4" r=".61">
+      <stop stop-color="#e780ff"/><stop offset=".67" stop-color="#762197"/><stop offset=".87" stop-color="#b339de"/><stop offset="1" stop-color="#ff94ff"/>
+    </radialGradient>
+    <radialGradient id="heart">
+      <stop stop-color="white"/><stop offset=".21" stop-color="#ceffff"/><stop offset=".46" stop-color="#36ffe3"/><stop offset="1" stop-color="#23ffbb" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="bloom" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="3.3"/>
+    </filter>
+    <g id="vine">
+      <path fill="url(#leaf)" fill-rule="evenodd" d="M64 44Q56 42 46 40Q17 36 11 3C43 4 58 16 61 34ZM22 11Q43 18 55 35Q36 25 22 11Z"/>
+      <path fill="none" stroke="url(#curl)" stroke-width="6.8" stroke-linecap="round" d="M64 45C67 21 79 8 95 8C120 8 119 41 99 41C82 41 83 21 94 21Q101 21 101 28"/>
+      <path stroke="url(#curl)" fill="none" stroke-width="2.4" d="M32 52Q40 44 64 44T96 52M64 44V52"/>
+      <circle cx="32" cy="63" r="14" fill="url(#blue)"/>
+      <circle cx="64" cy="63" r="14" fill="url(#violet)"/>
+      <circle cx="96" cy="63" r="14" fill="url(#pink)"/>
+      <circle cx="48" cy="91" r="14" fill="url(#violet)"/>
+      <circle cx="80" cy="91" r="14" fill="url(#blue)"/>
+      <circle cx="64" cy="119" r="14" fill="url(#pink)"/>
+    </g>
+    <path id="gleam" stroke="#f8f6ff" stroke-width="1.6" stroke-linecap="round" fill="none" d="M-12 -4Q-10 -11 -3 -12"/>
+    <style>
+      @media (max-width: 40px) { .detail { display: none } #halo { opacity: .4 } }
+    </style>
   </defs>
-  <g fill="url(#light)">
-    <path fill-rule="evenodd" d="M66 51Q65 44 55 44Q15 48 13 3Q66 3 62 37L67 45ZM27 15Q48 23 56 37Q37 24 27 15Z"/>
-    <path fill="none" stroke="#b09bff" stroke-width="8" stroke-linecap="round" d="M64 53C64 26 79 9 95 9C120 9 119 42 100 42C83 42 83 21 94 21Q101 21 101 28"/>
-    <circle cx="32" cy="63" r="14.8"/><circle cx="64" cy="63" r="14.8"/><circle cx="96" cy="63" r="14.8"/>
-    <circle cx="48" cy="91" r="14.8"/><circle cx="80" cy="91" r="14.8"/><circle cx="64" cy="119" r="14.8"/>
+  <use id="halo" xlink:href="#vine" filter="url(#bloom)" opacity=".86"/>
+  <use xlink:href="#vine"/>
+  <g class="detail">
+    <g fill="none" stroke="#fbfcff" stroke-linecap="round" stroke-width="1.2">
+      <path d="M20 5Q43 8 54 22M74 19Q86 3 103 10M107 38Q96 44 89 36"/>
+      <path opacity=".6" d="M20 57Q31 67 44 58M51 62Q64 72 77 63M83 61Q97 55 109 64M35 90Q49 83 61 94M68 85Q80 97 93 89M52 115Q63 124 77 118"/>
+    </g>
+    <use xlink:href="#gleam" x="32" y="63"/><use xlink:href="#gleam" x="64" y="63"/>
+    <use xlink:href="#gleam" x="96" y="63"/><use xlink:href="#gleam" x="48" y="91"/>
+    <use xlink:href="#gleam" x="80" y="91"/><use xlink:href="#gleam" x="64" y="119"/>
   </g>
+  <circle cx="64" cy="44" r="9" fill="url(#heart)"/>
 </svg>

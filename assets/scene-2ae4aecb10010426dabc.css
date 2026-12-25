@@ -50,15 +50,6 @@ main.awake #motion, #motion[aria-pressed=true] {opacity: .55;}
 main #motion:is(:hover, :focus-visible) {opacity: 1; background: #adaeff1a;}
 #motion[aria-pressed=false] #play, #motion[aria-pressed=true] #pause {display: none;}
 @media (prefers-reduced-motion: reduce) { button {transition: none;} }
-/* If the particle engine cannot load, keep the emblem gently moving. */
-@media (prefers-reduced-motion: no-preference) {
-  #still { animation: hover 5s 1s ease-in-out infinite alternate; }
-  @keyframes hover {
-    from { transform: translateY(0); }
-    to { transform: translateY(-1.6vh) rotate(2deg); }
-  }
-}
-
 /* Only the two corner icons remain when the constellation has the stage. */
 #sound {
   --hit: 42px;
