@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#030311">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; media-src blob:; worker-src blob:; img-src 'self'; connect-src 'self'; style-src 'self'; script-src 'sha384-XCG6HPwyGVOMAxd7QJerGmBgA1GqjSptEtpAgT22JRtY5WLP1NZ1w8eTulcA6h7o' 'sha384-Px5wqlObeskbVH9Pxzy3mT/VxnlMKzTVN24hFEXJWCE11Hb/bZaRPKOI8n7ntvwT' 'wasm-unsafe-eval'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; media-src blob:; worker-src blob:; img-src 'self'; connect-src 'self'; style-src 'self'; script-src 'sha384-yp9OcTCvtrh7i0fhHLbK++SYTEobZxwr1yzRG1BrPykEwwG81Mtno8h243mZd0Fl' 'sha384-Px5wqlObeskbVH9Pxzy3mT/VxnlMKzTVN24hFEXJWCE11Hb/bZaRPKOI8n7ntvwT' 'wasm-unsafe-eval'">
   <title>Malvasia Systems</title>
   <link rel="canonical" href="https://malvasia.systems/">
   <link rel="me" href="https://github.com/malvasia-systems">
@@ -29,63 +29,262 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://malvasia.systems/#organization","name":"Malvasia Systems","url":"https://malvasia.systems/","alternateName":"malvasia-systems","logo":"https://malvasia.systems/share/logo-297272759040b2327e8c.png","sameAs":["https://github.com/malvasia-systems"]},{"@type":"WebSite","@id":"https://malvasia.systems/#website","url":"https://malvasia.systems/","name":"Malvasia Systems","description":"A grapevine drawn in starlight. Turn the constellation, follow the light through its branches and listen to three stereo soundscapes.","publisher":{"@id":"https://malvasia.systems/#organization"},"inLanguage":"en"},{"@type":"WebPage","@id":"https://malvasia.systems/#home","name":"Malvasia Systems","url":"https://malvasia.systems/","description":"A grapevine drawn in starlight. Turn the constellation, follow the light through its branches and listen to three stereo soundscapes.","isPartOf":{"@id":"https://malvasia.systems/#website"},"about":{"@id":"https://malvasia.systems/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://malvasia.systems/share/preview-0b06f9443fca236e8920.jpg","width":1200,"height":630}}]}</script>
   <link rel="icon" type="image/svg+xml" sizes="any" href="./mark.svg" data-animated="./assets/glow-48-957f587b721b8c02fe02.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./share/touch-4791f51476940639eb02.png">
-  <link rel="stylesheet" href="./assets/scene-2ae4aecb10010426dabc.css" integrity="sha384-P+PqBq5ykpX12u0NbPBmEmfpbE2agPwysXt2K5uLjnxhh13TbKvbeveJ4RCbRFen" crossorigin="anonymous">
-  <meta name="vine-module" content="./assets/vine-8119673bf62b1dbd5f42.wasm" data-integrity="sha384-aSf/LrGusP7LTLSmo6weAYm8j1ZBrmFpwhCg/u4dlifFwYT7cuJ62QXdLVxFt5Zl">
-  <script type="module" src="./assets/scene-8b2194564c16c8da6f55.js" integrity="sha384-XCG6HPwyGVOMAxd7QJerGmBgA1GqjSptEtpAgT22JRtY5WLP1NZ1w8eTulcA6h7o" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="./assets/scene-807cfb000b2015df99d1.css" integrity="sha384-Co4Q4q2m/QZl49S3icoy53CuufpKV3v+8h4CfB3cr9w0PU/X7Ug0lJyQSQ//Jp8D" crossorigin="anonymous">
+  <meta name="vine-module" content="./assets/vine-d2d86626d2b55cd78fc2.wasm" data-integrity="sha384-Db6htqvypc4Z+yqj0DHbQwLkz1r3tk+Hw24Bw0uXPlujkxTCxiW6XO3hBNjNmQVv">
+  <script type="module" src="./assets/scene-11a24a23f998dcfaef47.js" integrity="sha384-yp9OcTCvtrh7i0fhHLbK++SYTEobZxwr1yzRG1BrPykEwwG81Mtno8h243mZd0Fl" crossorigin="anonymous"></script>
 </head>
 <body>
-  <main>
-    <img id="still" data-loop="./share/malvasia-glow.png" src="./mark.svg" alt="Malvasia Systems" draggable="false">
-    <canvas hidden tabindex="0" role="button" aria-label="Malvasia Systems. Activate to scatter the stars. Drag or use arrow keys to turn the constellation. Press P to pause or resume."></canvas>
-    <button id="motion" hidden type="button" aria-label="Pause motion" aria-pressed="false">
+  <!-- The static and animated emblems also follow the grape preference if
+       the browser cannot start WebAssembly. Their original files stay intact. -->
+  <svg width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="juniper-emblem" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="
+          .14 .60 .19 0 0
+          .29 .58 .34 0 0
+         -.44 .38 1.06 0 0
+            0   0    0 1 0"/>
+      </filter>
+      <!-- Reapply jade where green dominates the original emblem. -->
+      <filter id="rose-emblem" color-interpolation-filters="sRGB">
+        <feColorMatrix result="colour" type="matrix" values="
+          .08 .02 .90 0 0
+          .32 .54 .14 0 0
+          .02 .49 .49 0 0
+            0   0   0 1 0"/>
+        <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 .11  0 0 0 0 1  0 0 0 0 .55  -1 6 -5 0 0"/>
+        <feComposite in2="colour" operator="atop"/>
+      </filter>
+      <filter id="muscat-emblem" color-interpolation-filters="sRGB">
+        <feColorMatrix result="colour" type="matrix" values="
+          .04 .02 .94 0 0
+          .48 .25 .27 0 0
+          .22 .73 .05 0 0
+            0   0   0 1 0"/>
+        <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 .11  0 0 0 0 1  0 0 0 0 .55  -1 6 -5 0 0"/>
+        <feComposite in2="colour" operator="atop"/>
+      </filter>
+      <filter id="aegean-emblem" color-interpolation-filters="sRGB">
+        <feColorMatrix result="colour" type="matrix" values="
+          .10 .87 .03 0 0
+          .52 .17 .31 0 0
+          .08 .06 .86 0 0
+            0   0   0 1 0"/>
+        <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 .11  0 0 0 0 1  0 0 0 0 .55  -1 6 -5 0 0"/>
+        <feComposite in2="colour" operator="atop"/>
+      </filter>
+      <filter id="moonstone-emblem" color-interpolation-filters="sRGB">
+        <feColorMatrix result="colour" type="matrix" values="
+          .25 .39 .36 0 0
+          .27 .36 .37 0 0
+          .28 .29 .43 0 0
+            0   0   0 1 0"/>
+        <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 .11  0 0 0 0 1  0 0 0 0 .55  -1 6 -5 0 0"/>
+        <feComposite in2="colour" operator="atop"/>
+      </filter>
+    </defs>
+  </svg>
+  <main aria-label="Malvasia Systems">
+    <h1 class="sr">Malvasia Systems</h1>
+    <button id="access" type="button" aria-label="Accessibility and help" aria-haspopup="dialog" aria-controls="preferences" data-name="help access">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/><circle cx="12" cy="6.8" r="1.25" fill="currentColor"/>
+        <path d="M6.5 9.5q5.5 1.8 11 0M12 10.5v3L9.2 18m2.8-4.5 2.8 4.5"/>
+      </svg>
+      <span class="control-text" data-text="help">Help</span>
+    </button>
+    <p id="description" class="sr" data-text="scene">Six luminous grapes hang below a leaf and a spiral vine. Star trails gather around a green point, then drift apart.</p>
+    <p class="sr" id="turn-help" data-text="gesture">Drag or use the arrow keys to turn. Press Enter or Space to scatter or gather the stars. Escape resets the view.</p>
+    <img id="still" data-loop="./share/malvasia-glow.png" src="./mark.svg" alt="Malvasia Systems. Six luminous grapes, a leaf and a curling vine." draggable="false">
+    <canvas hidden tabindex="0" role="button" aria-label="Scatter or gather the grape constellation" aria-describedby="description turn-help" data-name="scatter gather"></canvas>
+    <div id="heart" aria-hidden="true" hidden></div>
+    <button id="motion" hidden type="button" aria-label="Pause motion" aria-keyshortcuts="P" data-name="motion">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path id="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/>
         <path id="play" d="M6 3l14 9-14 9z"/>
       </svg>
+      <span class="control-text" data-text="motion">Motion</span>
     </button>
-    <div id="sound" hidden role="group" aria-label="Sound and schedule">
+    <div id="sound" hidden role="group" aria-label="Sound and schedule" data-name="sound schedule">
       <div class="rail">
-        <button id="listen" type="button" aria-label="Sound" aria-pressed="false" aria-keyshortcuts="M">
+        <button id="listen" type="button" aria-label="Sound" aria-pressed="false" aria-keyshortcuts="M" data-name="sound">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M3 16v-4a9 9 0 0 1 18 0v4M3 15a2 2 0 0 1 2-2h2v8H6a3 3 0 0 1-3-3zM21 15a2 2 0 0 0-2-2h-2v8h1a3 3 0 0 0 3-3z"/>
+            <path class="muted" d="m3 3 18 18"/>
             <path class="wave" d="M10 15v2m2-4v6m2-4v2"/>
           </svg>
+          <span class="control-text" data-text="sound">Sound</span>
         </button>
-        <button id="clock" type="button" aria-label="Edit automatic schedule in local time" aria-expanded="false" aria-controls="times">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.5 2"/></svg>
+        <button id="mix-toggle" type="button" aria-controls="mix-panel" aria-expanded="false" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>
+          </svg>
+          <span data-text="mix">Mix</span>
         </button>
-        <div id="mix" role="group" aria-label="Mix">
-          <button type="button" data-choice="wake" aria-label="Wake up" aria-pressed="false">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17h20M6 20h12M6 17a6 6 0 0 1 12 0M12 4v3m-8 1 2 2m14-2-2 2M2 13h1m18 0h1"/></svg>
+        <div id="mix-panel">
+          <button id="clock" type="button" aria-label="Edit automatic schedule in local time" aria-expanded="false" aria-controls="times" data-name="schedule">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.5 2"/></svg>
+            <span class="control-text" data-text="schedule">Schedule</span>
+            <span class="control-text" id="schedule-mode" aria-hidden="true"></span>
           </button>
-          <button type="button" data-choice="study" aria-label="Study or work" aria-pressed="false">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-3-2-6-2-10-2v13c4 0 7 0 10 2 3-2 6-2 10-2V5c-4 0-7 0-10 2v13"/></svg>
-          </button>
-          <button type="button" data-choice="sleep" aria-label="Sleep" aria-pressed="false">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg>
-          </button>
-          <button type="button" id="music" aria-label="Instrumental layer" aria-pressed="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M9 17V6l11-2v11M9 10l11-2"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/>
-              <path class="slash" d="M3 3l18 18"/>
-            </svg>
-          </button>
-          <input type="range" id="volume" aria-label="Volume" value="35" min="0" max="100">
+          <div id="mix" role="group" aria-label="Mix" data-name="mix">
+            <button type="button" data-choice="wake" aria-label="Wake up" aria-pressed="false" data-name="wake">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17h20M6 20h12M6 17a6 6 0 0 1 12 0M12 4v3m-8 1 2 2m14-2-2 2M2 13h1m18 0h1"/></svg>
+              <span class="control-text" data-text="wake">Wake</span>
+            </button>
+            <button type="button" data-choice="study" aria-label="Study or work" aria-pressed="false" data-name="study">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-3-2-6-2-10-2v13c4 0 7 0 10 2 3-2 6-2 10-2V5c-4 0-7 0-10 2v13"/></svg>
+              <span class="control-text" data-text="study">Study</span>
+            </button>
+            <button type="button" data-choice="sleep" aria-label="Sleep" aria-pressed="false" data-name="sleep">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg>
+              <span class="control-text" data-text="sleep">Sleep</span>
+            </button>
+            <button type="button" id="drift" aria-label="Gentle tone drift for the current mode" aria-pressed="false" data-name="drift">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path class="current-wave" d="M2 7q5-5 10 0t10 0M2 12q5-5 10 0t10 0M2 17q5-5 10 0t10 0"/>
+                <path class="level-wave" d="M2 7h20M2 12q5-4 10 0t10 0M2 17h20"/>
+              </svg>
+              <span class="control-text" data-text="drift">Tone drift</span>
+            </button>
+            <button type="button" id="hidden-notes" aria-label="Hidden notes in stereo noise" aria-pressed="true" data-name="notes">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 10v4m4-8v12m4-10v8m4-5v7m4-6v3m4-5v4"/>
+                <path class="spark" d="M17 1q0 5 4 5-4 0-4 4 0-4-4-4 4 0 4-5Z"/>
+              </svg>
+              <span class="control-text" data-text="notes">Hidden notes</span>
+            </button>
+            <button type="button" id="music" aria-label="Instrumental music" aria-pressed="false" data-name="music">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 17V6l11-2v11M9 10l11-2"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/>
+                <path class="slash" d="M3 3l18 18"/>
+              </svg>
+              <span class="control-text" data-text="music">Music</span>
+            </button>
+            <div class="gain-row">
+              <label for="volume" class="control-text" data-text="volume">Volume</label>
+              <input type="range" id="volume" aria-label="Volume" value="35" min="0" max="100" data-name="volume">
+              <span class="control-text" id="volume-value" aria-hidden="true"></span>
+            </div>
+          </div>
+          <form hidden novalidate id="times" aria-label="Local start times in 24-hour format" data-name="schedule local">
+            <p id="time-error" hidden data-text="invalid">Use three different times between 00:00 and 23:59.</p>
+            <label><span class="control-text" data-text="wake">Wake</span><input name="wake" aria-label="Wake-up start, hours and minutes" inputmode="numeric" maxlength="5" autocomplete="off" data-name="wake start"></label>
+            <label><span class="control-text" data-text="study">Study</span><input name="study" aria-label="Study start, hours and minutes" inputmode="numeric" maxlength="5" autocomplete="off" data-name="study start"></label>
+            <label><span class="control-text" data-text="sleep">Sleep</span><input name="sleep" aria-label="Sleep start, hours and minutes" inputmode="numeric" maxlength="5" autocomplete="off" data-name="sleep start"></label>
+            <button type="button" id="reset" aria-label="Defaults for local start times" data-name="defaults">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 1.4 6"/></svg>
+              <span class="control-text" data-text="defaults">Defaults</span>
+            </button>
+            <button type="submit" id="apply" aria-label="Save times and use automatic mode" data-name="save auto">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
+              <span class="control-text" data-text="save">Save</span>
+            </button>
+          </form>
         </div>
       </div>
-      <form hidden novalidate id="times" aria-label="Local start times in 24-hour format">
-        <label><input name="wake" aria-label="Wake-up start, hours and minutes" inputmode="numeric" maxlength="5" autocomplete="off"></label>
-        <label><input name="study" aria-label="Study start, hours and minutes" inputmode="numeric" maxlength="5" autocomplete="off"></label>
-        <label><input name="sleep" aria-label="Sleep start, hours and minutes" inputmode="numeric" maxlength="5" autocomplete="off"></label>
-        <button type="button" id="reset" aria-label="Restore default times">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 1.4 6"/></svg>
-        </button>
-        <button type="submit" id="apply" aria-label="Save times and use automatic mode">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
-        </button>
-      </form>
-      <span class="sr" role="status"></span>
+      <span class="sr" role="status" aria-atomic="true"></span>
     </div>
+    <section id="captions" hidden tabindex="0" aria-label="Sound captions" aria-live="off" data-name="captions">
+      <strong id="caption-state"></strong>
+      <span id="caption-tones"></span>
+      <span id="caption-mix"></span>
+      <span id="caption-pitch"></span>
+      <div id="pitch-scale" aria-hidden="true" hidden></div>
+    </section>
+    <div id="tip" hidden aria-hidden="true"></div>
+    <span class="sr" id="scene-status" role="status" aria-atomic="true"></span>
+    <dialog id="preferences" aria-labelledby="access-heading">
+      <div class="topline">
+        <h2 id="access-heading" data-text="access">Accessibility</h2>
+        <button id="dismiss" type="button" aria-label="Close accessibility settings" autofocus data-name="close access">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+        </button>
+      </div>
+      <label class="language-row">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg>
+        <span data-text="language">Language</span>
+        <select id="language"><option value="">Browser language</option></select>
+      </label>
+      <label><input id="large-text" type="checkbox"><span data-text="largeText">Larger text</span></label>
+      <label class="language-row theme-row">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 2.5a9.5 9.5 0 0 0 0 19Z" fill="currentColor" stroke="none"/></svg>
+        <span data-text="theme">Theme</span>
+        <span class="theme-field">
+          <select id="theme" aria-describedby="theme-help">
+            <option value="auto" id="follow-clock">Auto</option>
+            <option value="system" id="follow-device">System</option>
+            <option value="light" data-text="light">Light</option>
+            <option value="twilight" data-text="twilight">Twilight</option>
+            <option value="dark" data-text="dark">Dark</option>
+          </select>
+          <span id="theme-value" aria-hidden="true"></span>
+        </span>
+      </label>
+      <small id="theme-help" data-text="themeHelp">Auto follows the sound mode, even with sound off.</small>
+      <fieldset id="grape-options">
+        <legend data-text="grapes">Grape colour</legend>
+        <div>
+          <label>
+            <input type="radio" name="grapes" value="damson" checked>
+            <span><bdi lang="en">Damson</bdi><small data-text="purpleGrapes">Purple grapes</small></span>
+            <i aria-hidden="true"></i>
+          </label>
+          <label>
+            <input type="radio" name="grapes" value="juniper">
+            <span><bdi lang="en">Juniper</bdi><small data-text="greenGrapes">Green grapes</small></span>
+            <i aria-hidden="true"></i>
+          </label>
+          <label>
+            <input type="radio" name="grapes" value="rose">
+            <span><bdi lang="en">Rosé</bdi><small data-text="roseGrapes">Rosy grapes</small></span>
+            <i aria-hidden="true"></i>
+          </label>
+          <label>
+            <input type="radio" name="grapes" value="muscat">
+            <span><bdi lang="en">Muscat</bdi><small data-text="amberGrapes">Amber grapes</small></span>
+            <i aria-hidden="true"></i>
+          </label>
+          <label>
+            <input type="radio" name="grapes" value="aegean">
+            <span><bdi lang="en">Aegean</bdi><small data-text="blueGrapes">Blue grapes</small></span>
+            <i aria-hidden="true"></i>
+          </label>
+          <label>
+            <input type="radio" name="grapes" value="moonstone">
+            <span><bdi lang="en">Moonstone</bdi><small data-text="silverGrapes">Silver grapes</small></span>
+            <i aria-hidden="true"></i>
+          </label>
+        </div>
+      </fieldset>
+      <div class="prefs">
+        <label><input id="show-labels" type="checkbox"><span><span data-text="labels">Show text labels</span><small data-text="labelsHelp">Add names beside the icons. Open Mix to explore sound settings without starting playback.</small></span></label>
+        <label><input id="show-notes" type="checkbox"><span><span data-text="captions">Sound captions</span><small data-text="captionsHelp">Show the mode and tones. Dots mark hidden notes from low to high.</small></span></label>
+        <label><input id="silent" type="checkbox"><span><span data-text="mute">Mute audio</span><small data-text="muteHelp">Turn on captions and start playback to follow the notes silently.</small></span></label>
+        <label><input id="contrast" type="checkbox"><span><span data-text="contrast">High contrast</span></span></label>
+        <label><input id="pin" type="checkbox"><span><span data-text="pin">Keep sound controls open</span></span></label>
+        <label><input id="keys" type="checkbox"><span><span data-text="keys">Single-key shortcuts</span><small data-text="shortcuts">M toggles sound. P pauses or resumes motion.</small></span></label>
+      </div>
+      <div class="view-tools" hidden>
+        <button type="button" id="freeze">Pause motion</button>
+        <button type="button" id="reset-view" data-text="reset">Reset view</button>
+        <div role="group" aria-label="Turn the constellation" data-name="motion">
+          <button type="button" data-turn="ArrowLeft" aria-label="Turn left" data-name="left">←</button>
+          <button type="button" data-turn="ArrowUp" aria-label="Turn up" data-name="up">↑</button>
+          <button type="button" data-turn="ArrowDown" aria-label="Turn down" data-name="down">↓</button>
+          <button type="button" data-turn="ArrowRight" aria-label="Turn right" data-name="right">→</button>
+        </div>
+      </div>
+      <details>
+        <summary data-text="guide">Scene and controls</summary>
+        <p id="scene-text" data-text="scene"></p>
+        <p data-text="gesture">Tap the grapes to scatter or gather them. Drag to turn, or focus the scene and use the arrow keys. Escape returns to the cluster.</p>
+        <p data-text="soundHelp">The headphones start or stop audio. With text labels on, open Mix to find the clock and sound options. The clock edits local start times. Choose the sun, book or moon to play Wake, Study or Sleep. Select the same mode again to follow the clock.</p>
+        <p data-text="scheduleHelp">Waves change the tone drift. The sparkling bars switch between hidden notes and original noise. The music note adds an instrumental. The slider sets volume.</p>
+        <p data-text="notesHelp">The hidden notes come from small differences between the ears. Stereo headphones make the effect easier to hear. The scene works independently of sound.</p>
+      </details>
+      <button id="done" type="button" data-text="done">Done</button>
+    </dialog>
   </main>
 </body>
 </html>
