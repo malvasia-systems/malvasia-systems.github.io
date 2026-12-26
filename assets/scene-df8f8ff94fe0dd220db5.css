@@ -255,7 +255,7 @@ main.contrast #pitch-scale i.active {color:white}
   user-select:text;scrollbar-color:#746292 #100e20;
 }
 #preferences::backdrop {background:#040311ba;backdrop-filter:blur(7px)}
-#preferences .topline{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#preferences .topline{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 #preferences h2 {margin:0;font:normal clamp(1.33rem,6vw,1.7rem)/1.2 Georgia,serif;overflow-wrap:anywhere}
 #preferences p{font-size:.94rem;color:#cfcadd;margin:.55rem 0 1rem}
 #preferences .prefs {display:grid;gap:0}
@@ -267,8 +267,8 @@ main.contrast #pitch-scale i.active {color:white}
 #preferences small {display:block;color:#c6bedc;font-size:.85rem;line-height:1.48;margin-top:.12rem}
 #preferences button {font:500 .92rem/1.35 system-ui}
 #preferences .view-tools {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:.8rem 0}
-#preferences .view-tools [role=group]{grid-column:span 2;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-#preferences [data-turn] {font-size:1.25rem}
+#preferences .view-tools [role=group]{grid-column:span 2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#preferences [data-turn] {font-size:.875rem}
 #preferences summary {cursor:pointer;padding:.7rem 0;color:#e3c9ff}
 #preferences #done{width:100%;margin-top:.65rem;background:#d7c0ff;color:#1c102a}
 #preferences #done:is(:hover,:focus-visible){background:white}
@@ -395,10 +395,12 @@ main.contrast :is(#preferences,#captions) :is(small,summary,span,strong,p){color
   display:flex;align-items:center;gap:10px;grid-column:1/-1;
   padding:0 6px;font-size:.81rem;font-variant-numeric:tabular-nums;
 }
+.labeled .gain-row label {display:flex;align-items:center;gap:.4em}
+.labeled #sound .gain-row svg {flex:none;width:1.15em;height:1.15em}
 .labeled #volume {flex:1;min-width:0;width:100%;margin:0;height:44px}
 .labeled #volume-value {min-width:3.3em;text-align:right}
-.labeled #sound #times label {grid-column:span 2;flex-direction:column;gap:6px;min-width:0}
-.labeled #sound #times label svg{display:none}
+.labeled #sound #times label {grid-column:span 2;flex-direction:column;gap:5px;min-width:0;text-align:center}
+.labeled #sound #times label svg {order:-1;width:1.1em;height:1.1em}
 .labeled #sound #times input {
   font-size:1rem;height:44px;width:100%;min-width:0;margin:0;padding:0;
   background:#ffffff0b;box-sizing:border-box;
@@ -473,9 +475,9 @@ main.contrast :is(#preferences,#captions) :is(small,summary,span,strong,p){color
 :is(#language,#theme):focus-visible {outline:3px solid #b0f9f2;outline-offset:2px}
 .contrast :is(#language,#theme) {background:black;border-color:white}
 #preferences {overflow-wrap:anywhere}
-#preferences input[type=checkbox], #dismiss {flex-shrink:0}
+#preferences input[type=checkbox] {flex-shrink:0}
 #preferences label>span, #preferences button {min-width:0}
-#preferences #dismiss {min-width:44px}
+#preferences #dismiss {min-width:44px;margin-inline-start:auto}
 #times input, #pitch-scale, .view-tools [role=group] {direction:ltr}
 #captions, #tip, #preferences, .labeled #mix-panel {hyphens:auto;overflow-wrap:anywhere}
 #access, #sound .rail > button, #motion {hyphens:auto}
@@ -619,6 +621,7 @@ main.contrast :is(#preferences,#captions) :is(small,summary,span,strong,p){color
 #preferences #grape-options small {font-size:.8rem;line-height:1.3}
 #preferences #grape-options input {height:17px;width:17px;margin:0;flex:none}
 #grape-options bdi {font-size:var(--control-size,1rem)}
+[dir=rtl] #grape-options bdi {text-align:right}
 .large-text #grape-options>div {
   grid-template-columns:repeat(auto-fit,minmax(min(100%,9.75rem),1fr));
 }
@@ -824,7 +827,7 @@ main.contrast :is(#preferences,#captions) :is(small,summary,span,strong,p){color
   #preferences, #preferences small, #preferences p, #tip {
     font-size:var(--reading-size);line-height:var(--reading-line,1.55);
   }
-  #preferences #grape-options small, #preferences button:not([data-turn]),
+  #preferences #grape-options small, #preferences button,
   #captions, #time-error, .labeled #sound #mix button, .labeled #sound #times,
   .labeled #schedule-mode, .labeled .gain-row, .labeled #sound button,
   .labeled #motion, .labeled #access, .labeled #sound .rail > button {
@@ -837,3 +840,99 @@ main.contrast :is(#preferences,#captions) :is(small,summary,span,strong,p){color
   .labeled #sound #times input {font-size:var(--control-size)}
   .labeled #sound .rail > button, .labeled #access, .labeled #motion {padding-inline:6px}
 }
+
+
+/* The legend and controls share inline SVG shapes. Only the text is announced. */
+#preferences .symbol {
+  display:block;flex:none;width:1.25em;height:1.25em;
+  fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;
+}
+#preferences .term, #preferences .shortcuts .terms>span {
+  display:inline-flex;align-items:center;gap:.45em;min-width:0;max-width:100%;
+  vertical-align:middle;
+}
+#preferences .terms {
+  display:flex;flex-wrap:wrap;gap:.45rem 1.15rem;align-items:center;
+}
+#preferences .term>span, #preferences button span {min-width:0}
+#preferences h2 .symbol {width:1em;height:1em}
+#preferences .setting {gap:10px}
+#preferences .setting>input {order:1;margin:0;margin-inline-start:auto}
+#preferences .setting>.symbol {width:1.25rem;height:1.25rem}
+#preferences .mix-note {display:flex;align-items:baseline;gap:.4em}
+#preferences .mix-note svg {width:1.1em;height:1.1em;align-self:start;margin-top:.18em}
+#preferences .shortcuts {margin-top:.4em}
+#preferences kbd {
+  font:inherit;font-weight:600;line-height:1.35;
+  padding:.03em .35em;border:1px solid currentColor;border-radius:.32em;
+}
+#preferences button {
+  display:flex;align-items:center;justify-content:center;gap:.4em;
+  padding:.45rem .6rem;max-width:100%;overflow-wrap:anywhere;
+}
+#preferences #dismiss svg {flex:none;width:1.1em;height:1.1em}
+#preferences .view-tools {container:tools / inline-size}
+#preferences [data-turn] {flex-direction:column;gap:.12em;padding-inline:.18em}
+#preferences [data-turn] .symbol {width:1.4em;height:1.4em}
+@container tools (max-width:21em) {
+  #preferences .view-tools [role=group]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #preferences [data-turn] {flex-direction:row;gap:.38em}
+}
+@container tools (max-width:15em) {
+  #preferences .view-tools>button {grid-column:1/-1}
+  #preferences [data-turn] {flex-direction:column}
+}
+#control-guide {margin-block:.45rem 0}
+#preferences #control-guide summary {
+  display:flex;align-items:center;justify-content:space-between;gap:.5em;list-style:none;
+}
+#control-guide summary::-webkit-details-marker {display:none}
+#control-guide summary:after {
+  content:"";width:.44em;height:.44em;flex:none;border:solid currentColor;
+  border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 .45rem .2rem;
+}
+#control-guide[open] summary:after {transform:rotate(225deg);margin-block:.2rem 0}
+#control-guide .guide-row {
+  border-top:1px solid color-mix(in srgb,currentColor 15%,transparent);
+  padding-block:.68em;
+}
+#control-guide .guide-row h3, #control-guide .terms {
+  margin:0;font:inherit;font-weight:600;
+}
+#control-guide .guide-row p {margin:.15rem 0 0;margin-inline-start:var(--indent,1.7rem)}
+#control-guide .guide-row p+.terms {margin-top:.45rem}
+main.labeled #control-guide .compact-help,
+main:not(.labeled) #control-guide .labeled-help {display:none}
+@media (max-width:340px) {
+  #preferences .setting {gap:7px}
+  #preferences .topline {gap:5px}
+  #control-guide .guide-row {--indent:0}
+}
+@media (forced-colors:none) and (prefers-contrast:no-preference) {
+  main:not(.contrast) #preferences :is(.term,.setting,legend)>.symbol {
+    color:var(--panel-bright,#d6beff);
+  }
+  [data-theme=light] main:not(.contrast) #preferences :is(.term,.setting,legend)>.symbol {
+    color:var(--accent);
+  }
+  main:not(.contrast) #preferences .term>.symbol-music {color:#96caff}
+  main:not(.contrast):has(#music[aria-pressed=true]) #preferences .term>.symbol-music {color:#ffda92}
+  main:not(.contrast):has(#drift[aria-pressed=true]) #preferences .term>.symbol-drift {color:#81ffcd}
+  [data-theme=light] main:not(.contrast) #preferences .term>.symbol-music {color:#215794}
+  [data-theme=light] main:not(.contrast):has(#music[aria-pressed=true]) #preferences .term>.symbol-music {color:#83450a}
+  [data-theme=light] main:not(.contrast):has(#drift[aria-pressed=true]) #preferences .term>.symbol-drift {color:#00634c}
+}
+main.contrast #preferences .symbol {stroke-width:2}
+main.contrast #control-guide .guide-row {border-color:currentColor}
+
+/* Follow the same state as the corresponding control, even while the dialog is open. */
+.symbol-sound :is(.part-muted,.part-wave), .part-play, .part-level-wave {display:none}
+main:has(#sound[data-muted=true]) .symbol-sound .part-muted,
+main:has(#sound[data-muted=false] #listen[aria-pressed=true]) .symbol-sound .part-wave,
+main:has(#motion[data-paused=true]) .part-play,
+main:has(#drift[aria-pressed=false]) .part-level-wave {display:block}
+main:has(#motion[data-paused=true]) .part-pause,
+main:has(#drift[aria-pressed=false]) .part-current-wave,
+main:has(#hidden-notes[aria-pressed=false]) .part-spark,
+main:has(#music[aria-pressed=true]) .part-slash {display:none}
+.part-spark {fill:currentColor}
