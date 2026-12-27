@@ -17,6 +17,7 @@ main {
   width: min(52vw, 48vh);
   filter: drop-shadow(0 0 34px #5c29d7);
 }
+#animation {position:absolute;inset:0}
 canvas {
   position: absolute;
   inset: 0;
